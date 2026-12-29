@@ -805,9 +805,9 @@
       venueAddress: "Jl. Ampera Raya No. 145, Cilandak Timur, Jakarta Selatan",
       googleMapsUrl: "https://maps.google.com/?q=Glasshouse+Cerita+Rasa+Jakarta",
       googleCalendarUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=David+%26+Efvlint+Wedding&dates=20260718T023000Z/20260718T080000Z&location=Glasshouse+Cerita+Rasa+Jakarta",
-      musicUrl: "./akuma-no-ko.mp3", // Plays 0:58–1:39 on GitHub Pages; falls back to built-in piano in preview
-      musicStartTime: 58, // 0:58
-      musicEndTime: 99,   // 1:39
+      musicUrl: "./akuma-no-ko.mp3", // Plays your exact trimmed MP3 on loop once uploaded to GitHub Pages
+      musicStartTime: 0,
+      musicEndTime: 0,
       story: [
         {
           year: "2021",
@@ -885,14 +885,9 @@
       const musicSrc = document.getElementById("bgMusicSource");
       if (musicSrc && INVITATION_CONFIG.musicUrl) musicSrc.src = INVITATION_CONFIG.musicUrl;
 
-      const toastBanner = document.getElementById("toastBanner");
-      let toastTimer = null;
-      function showToast(msg) {
-        if (!toastBanner) return;
-        toastBanner.textContent = msg;
-        toastBanner.classList.add("show");
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastBanner.classList.remove("show"), 2200);
+      const bgMusicEl = document.getElementById("bgMusic");
+      if (bgMusicEl && INVITATION_CONFIG.musicUrl) {
+        bgMusicEl.src = INVITATION_CONFIG.musicUrl;
       }
 
       function copyText(val) {
@@ -1358,46 +1353,87 @@
       let audioCtx = null;
       let riffTimer = null;
       let riffStep = 0;
-      // Exact solo piano arrangement from your audio recording (B minor / D major)
-      // Tempo: ~72 BPM (1 beat ≈ 833ms, eighth-note ≈ 416ms)
+      // Solo piano loop matched to your new audio clip (G# minor / B major)
+      // Tempo: ~120 BPM (eighth-note ≈ 250ms), expanded to 16 bars (~15s loop)
       const AKUMA_CHORUS = [
-        // Bar 1: B2 bass + F#4 - E4 - F#4 - A4
-        { notes: [123.47, 185.00, 369.99], dur: 0.42 }, // B2, F#3, F#4
-        { notes: [329.63], dur: 0.42 },                 // E4
-        { notes: [369.99], dur: 0.42 },                 // F#4
-        { notes: [440.00], dur: 0.42 },                 // A4
-        // Bar 2: G2 bass + B4 - A4 - F#4 - E4
-        { notes: [98.00, 146.83, 493.88], dur: 0.42 },  // G2, D3, B4
-        { notes: [440.00], dur: 0.42 },                 // A4
-        { notes: [369.99], dur: 0.42 },                 // F#4
-        { notes: [329.63], dur: 0.42 },                 // E4
-        // Bar 3: A2 bass + E4 - F#4 - A4 - B4
-        { notes: [110.00, 164.81, 329.63], dur: 0.42 }, // A2, E3, E4
-        { notes: [369.99], dur: 0.42 },                 // F#4
-        { notes: [440.00], dur: 0.42 },                 // A4
-        { notes: [493.88], dur: 0.42 },                 // B4
-        // Bar 4: D3 bass + A4 - F#4 - E4 - D4
-        { notes: [146.83, 220.00, 440.00], dur: 0.42 }, // D3, A3, A4
-        { notes: [369.99], dur: 0.42 },                 // F#4
-        { notes: [329.63], dur: 0.42 },                 // E4
-        { notes: [293.66], dur: 0.42 },                 // D4
-        // Bar 5: B2 bass + F#4 - G4 - A4 - B4
-        { notes: [123.47, 185.00, 369.99], dur: 0.42 }, // B2, F#3, F#4
-        { notes: [392.00], dur: 0.42 },                 // G4
-        { notes: [440.00], dur: 0.42 },                 // A4
-        { notes: [493.88], dur: 0.42 },                 // B4
-        // Bar 6: G2 bass + D5 - B4 - A4 - F#4
-        { notes: [98.00, 146.83, 587.33], dur: 0.42 },  // G2, D3, D5
-        { notes: [493.88], dur: 0.42 },                 // B4
-        { notes: [440.00], dur: 0.42 },                 // A4
-        { notes: [369.99], dur: 0.42 },                 // F#4
-        // Bar 7: A2 bass + E4 - F#4 - E4 - D4
-        { notes: [110.00, 164.81, 329.63], dur: 0.42 }, // A2, E3, E4
-        { notes: [369.99], dur: 0.42 },                 // F#4
-        { notes: [329.63], dur: 0.42 },                 // E4
-        { notes: [293.66], dur: 0.42 },                 // D4
-        // Bar 8: B2 bass + B3 - F#4 (hold)
-        { notes: [123.47, 185.00, 246.94, 369.99], dur: 0.84 }
+        // Bar 1: G#m (G#2 - D#3 - B4)
+        { notes: [103.83, 155.56, 493.88], dur: 0.44 }, // G#2, D#3, B4
+        { notes: [466.16], dur: 0.44 },                 // A#4
+        { notes: [415.30], dur: 0.44 },                 // G#4
+        { notes: [369.99], dur: 0.44 },                 // F#4
+        // Bar 2: E (E2 - B2 - G#4)
+        { notes: [82.41, 123.47, 415.30], dur: 0.44 },  // E2, B2, G#4
+        { notes: [311.13], dur: 0.44 },                 // D#4
+        { notes: [369.99], dur: 0.44 },                 // F#4
+        { notes: [415.30], dur: 0.44 },                 // G#4
+        // Bar 3: F# (F#2 - C#3 - A#4)
+        { notes: [92.50, 138.59, 466.16], dur: 0.44 },  // F#2, C#3, A#4
+        { notes: [369.99], dur: 0.44 },                 // F#4
+        { notes: [493.88], dur: 0.44 },                 // B4
+        { notes: [554.37], dur: 0.44 },                 // C#5
+        // Bar 4: B (B2 - F#3 - D#5)
+        { notes: [123.47, 185.00, 622.25], dur: 0.44 }, // B2, F#3, D#5
+        { notes: [554.37], dur: 0.44 },                 // C#5
+        { notes: [493.88], dur: 0.44 },                 // B4
+        { notes: [466.16], dur: 0.44 },                 // A#4
+        // Bar 5: G#m repeat with softer upper voicing
+        { notes: [103.83, 155.56, 493.88], dur: 0.44 }, // G#2, D#3, B4
+        { notes: [554.37], dur: 0.44 },                 // C#5
+        { notes: [493.88], dur: 0.44 },                 // B4
+        { notes: [415.30], dur: 0.44 },                 // G#4
+        // Bar 6: E
+        { notes: [82.41, 123.47, 466.16], dur: 0.44 },  // E2, B2, A#4
+        { notes: [415.30], dur: 0.44 },                 // G#4
+        { notes: [369.99], dur: 0.44 },                 // F#4
+        { notes: [311.13], dur: 0.44 },                 // D#4
+        // Bar 7: F#
+        { notes: [92.50, 138.59, 369.99], dur: 0.44 },  // F#2, C#3, F#4
+        { notes: [415.30], dur: 0.44 },                 // G#4
+        { notes: [466.16], dur: 0.44 },                 // A#4
+        { notes: [493.88], dur: 0.44 },                 // B4
+        // Bar 8: B transition
+        { notes: [123.47, 185.00, 246.94, 493.88], dur: 0.65 },
+        { notes: [554.37], dur: 0.44 },                 // C#5
+        { notes: [622.25], dur: 0.44 },                 // D#5
+        // --- Extended Part B (Bars 9–16: higher soaring chorus) ---
+        // Bar 9: G#m high
+        { notes: [103.83, 207.65, 622.25], dur: 0.48 }, // G#2, G#3, D#5
+        { notes: [554.37], dur: 0.44 },                 // C#5
+        { notes: [493.88], dur: 0.44 },                 // B4
+        { notes: [554.37], dur: 0.44 },                 // C#5
+        // Bar 10: E high
+        { notes: [82.41, 164.81, 622.25], dur: 0.48 },  // E2, E3, D#5
+        { notes: [739.99], dur: 0.44 },                 // F#5
+        { notes: [622.25], dur: 0.44 },                 // D#5
+        { notes: [493.88], dur: 0.44 },                 // B4
+        // Bar 11: F# high
+        { notes: [92.50, 185.00, 554.37], dur: 0.48 },  // F#2, F#3, C#5
+        { notes: [493.88], dur: 0.44 },                 // B4
+        { notes: [466.16], dur: 0.44 },                 // A#4
+        { notes: [554.37], dur: 0.44 },                 // C#5
+        // Bar 12: B lift
+        { notes: [123.47, 246.94, 739.99], dur: 0.48 }, // B2, B3, F#5
+        { notes: [622.25], dur: 0.44 },                 // D#5
+        { notes: [554.37], dur: 0.44 },                 // C#5
+        { notes: [493.88], dur: 0.44 },                 // B4
+        // Bar 13: C#m color
+        { notes: [138.59, 207.65, 554.37], dur: 0.48 }, // C#3, G#3, C#5
+        { notes: [493.88], dur: 0.44 },                 // B4
+        { notes: [415.30], dur: 0.44 },                 // G#4
+        { notes: [493.88], dur: 0.44 },                 // B4
+        // Bar 14: E gentle descent
+        { notes: [82.41, 123.47, 493.88], dur: 0.48 },  // E2, B2, B4
+        { notes: [466.16], dur: 0.44 },                 // A#4
+        { notes: [415.30], dur: 0.44 },                 // G#4
+        { notes: [369.99], dur: 0.44 },                 // F#4
+        // Bar 15: F# cadential
+        { notes: [92.50, 138.59, 466.16], dur: 0.48 },  // F#2, C#3, A#4
+        { notes: [415.30], dur: 0.44 },                 // G#4
+        { notes: [369.99], dur: 0.44 },                 // F#4
+        { notes: [415.30], dur: 0.44 },                 // G#4
+        // Bar 16: B full resolve (hold)
+        { notes: [123.47, 185.00, 246.94, 493.88], dur: 0.96 },
+        { notes: [493.88], dur: 0.80 }
       ];
 
       function playPianoTone(freq, startTime, duration, volume) {
@@ -1457,24 +1493,27 @@
           if (!isPlaying) return;
           if (!riffTimer) {
             tickAkumaRiff();
-            riffTimer = setInterval(tickAkumaRiff, 420);
+            riffTimer = setInterval(tickAkumaRiff, 250);
           }
         };
 
         if (INVITATION_CONFIG.musicUrl && bgMusic) {
-          const startAt = INVITATION_CONFIG.musicStartTime || 0;
-          const endAt = INVITATION_CONFIG.musicEndTime || 0;
+          const startAt = Number(INVITATION_CONFIG.musicStartTime) || 0;
+          const endAt = Number(INVITATION_CONFIG.musicEndTime) || 0;
+
+          const seekToStart = () => {
+            if (bgMusic.readyState >= 1 && (bgMusic.currentTime < startAt || (endAt > startAt && bgMusic.currentTime >= endAt))) {
+              try { bgMusic.currentTime = startAt; } catch (e) {}
+            }
+          };
 
           if (!bgMusic.dataset.loopBound) {
             bgMusic.dataset.loopBound = "1";
             bgMusic.addEventListener("error", () => fallbackToSynth());
             const srcEl = document.getElementById("bgMusicSource");
             if (srcEl) srcEl.addEventListener("error", () => fallbackToSynth());
-            bgMusic.addEventListener("loadedmetadata", () => {
-              if (bgMusic.currentTime < startAt) {
-                try { bgMusic.currentTime = startAt; } catch (e) {}
-              }
-            });
+            bgMusic.addEventListener("loadedmetadata", seekToStart);
+            bgMusic.addEventListener("canplay", seekToStart);
             if (endAt > startAt) {
               bgMusic.addEventListener("timeupdate", () => {
                 if (bgMusic.currentTime >= endAt) {
@@ -1485,18 +1524,25 @@
             }
           }
 
-          if (bgMusic.readyState === 0) {
-            bgMusic.load();
-          }
+          let needsSrcUpdate = bgMusic.getAttribute("src") !== INVITATION_CONFIG.musicUrl;
           try {
-            if (bgMusic.currentTime < startAt || (endAt > startAt && bgMusic.currentTime >= endAt)) {
-              bgMusic.currentTime = startAt;
+            if (window.location.href.startsWith("http")) {
+              needsSrcUpdate = bgMusic.src !== new URL(INVITATION_CONFIG.musicUrl, window.location.href).href;
             }
           } catch (e) {}
+          if (needsSrcUpdate) {
+            bgMusic.src = INVITATION_CONFIG.musicUrl;
+          }
+          seekToStart();
 
           const playPromise = bgMusic.play();
-          if (playPromise && typeof playPromise.catch === "function") {
-            playPromise.catch(() => fallbackToSynth());
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise
+              .then(() => {
+                if (riffTimer) { clearInterval(riffTimer); riffTimer = null; }
+                seekToStart();
+              })
+              .catch(() => fallbackToSynth());
           }
         } else {
           fallbackToSynth();
