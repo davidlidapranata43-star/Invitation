@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>David &amp; Efvlint — Wedding Boarding Pass</title>
+  <title>David &amp; Efvlint — Undangan Boarding Pass</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Cormorant Garamond & Montserrat -->
@@ -322,16 +322,16 @@
 
   <!-- Toast Notification Banner -->
   <div id="toastBanner" class="px-4 py-2 rounded-full bg-[#E6E8E6] text-[#0A122A] text-[10px] font-semibold tracking-[0.18em] uppercase shadow-xl">
-    Copied!
+    Disalin!
   </div>
 
   <!-- Top Flight Progress Header -->
   <header class="fixed top-0 left-0 right-0 z-40 px-4 pt-3 pb-2 bg-gradient-to-b from-[#0A122A] via-[#0A122A]/85 to-transparent pointer-events-none">
     <div class="max-w-md mx-auto">
       <div class="flex items-center justify-between text-[8px] tracking-[0.22em] uppercase text-[#A8A9AD] mb-1">
-        <span>HOME</span>
+        <span id="hdrTopStart">BERANDA</span>
         <span id="slideCounterLabel" class="text-[#E6E8E6] font-semibold">1 / 9</span>
-        <span>GLASSHOUSE</span>
+        <span id="hdrTopEnd">GLASSHOUSE</span>
       </div>
       <div class="relative h-[2px] bg-[#A8A9AD]/25 rounded-full">
         <div id="flightProgressFill" class="h-full bg-[#E6E8E6] rounded-full transition-all duration-300" style="width: 0%;"></div>
@@ -346,19 +346,19 @@
   <div id="sideDots" class="fixed right-2.5 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-2 pointer-events-none" aria-hidden="true"></div>
 
   <!-- Opening Cover: Full-Bleed Blurred Couple Photo + Welcoming Message -->
-  <div id="openingCover" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
+  <div id="openingCover" role="dialog" aria-modal="true" aria-label="Sampul Undangan Pernikahan">
     <img
       id="coverBgPhoto"
       class="cover-photo-bg"
       src="https://placehold.co/900x1400/24476C/E6E8E6?text=DAVID+%26+EFVLINT"
-      alt="David and Efvlint"
+      alt="David dan Efvlint"
       onerror="this.src='https://placehold.co/900x1400/0A122A/E6E8E6?text=DAVID+%26+EFVLINT';"
     />
     <div class="absolute inset-0 bg-gradient-to-b from-[#0A122A]/75 via-[#0A122A]/60 to-[#0A122A]/90 pointer-events-none"></div>
 
     <div class="relative z-10 w-full max-w-sm text-center px-2">
-      <p class="text-[9px] tracking-[0.34em] uppercase text-[#A8A9AD] font-semibold">
-        Boarding Pass Invitation
+      <p id="hdrCoverTag" class="text-[9px] tracking-[0.34em] uppercase text-[#A8A9AD] font-semibold">
+        Undangan Boarding Pass
       </p>
       <h1 class="font-serif-luxury text-5xl sm:text-6xl font-semibold tracking-wide text-[#E6E8E6] mt-2 leading-none">
         <span id="coverBride">DAVID</span>
@@ -369,13 +369,13 @@
       <div class="w-12 h-[1px] bg-[#E6E8E6]/45 mx-auto my-5"></div>
 
       <p class="text-[9px] tracking-[0.26em] uppercase text-[#A8A9AD] font-semibold">
-        Warmest Welcome To
+        Kepada Yth.
       </p>
       <p id="coverGuestName" class="font-serif-luxury text-3xl sm:text-4xl font-semibold text-[#E6E8E6] mt-1">
-        Valued Guest
+        Tamu Undangan
       </p>
       <p class="text-[11px] text-[#E6E8E6]/85 mt-2 leading-relaxed">
-        You are warmly invited to board our celebration in Jakarta.
+        Dengan penuh sukacita, kami mengundang Anda untuk menghadiri perayaan pernikahan kami di Jakarta.
       </p>
 
       <button
@@ -386,7 +386,7 @@
         <svg class="w-4 h-4 rotate-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
         </svg>
-        <span id="openBtnLabel">Open Invitation</span>
+        <span id="openBtnLabel">Buka Undangan</span>
       </button>
     </div>
   </div>
@@ -399,11 +399,11 @@
         <div class="scallop-top"></div>
         <div class="bg-[#E6E8E6] text-[#1B1B1B] relative overflow-hidden shadow-2xl">
           <div class="absolute left-0 top-0 bottom-0 w-7 border-r border-dashed border-[#A8A9AD] flex items-center justify-center">
-            <span class="text-[7px] tracking-[0.35em] uppercase text-[#24476C] font-semibold -rotate-90 whitespace-nowrap">DEPARTURE</span>
+            <span class="text-[7px] tracking-[0.35em] uppercase text-[#24476C] font-semibold -rotate-90 whitespace-nowrap">KEBERANGKATAN</span>
           </div>
 
           <div class="pl-10 pr-5 py-6 text-center">
-            <p class="text-[9px] tracking-[0.28em] uppercase text-[#24476C] font-semibold">Wedding Ticket</p>
+            <p id="hdrTicketTag" class="text-[9px] tracking-[0.28em] uppercase text-[#24476C] font-semibold">Tiket Pernikahan</p>
             <div class="relative h-6 overflow-hidden my-1">
               <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-[#A8A9AD]"></div>
               <svg class="fly-plane w-4 h-4 text-[#0A122A] absolute top-1 rotate-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -420,25 +420,25 @@
 
             <h2 class="font-serif-luxury text-4xl font-semibold text-[#0A122A] tracking-wide mt-2 leading-none">
               <span id="ticketBride">DAVID</span>
-              <span class="block text-xl italic font-normal text-[#24476C] my-0.5">and</span>
+              <span class="block text-xl italic font-normal text-[#24476C] my-0.5">dan</span>
               <span id="ticketGroom">EFVLINT</span>
             </h2>
 
             <div class="grid grid-cols-2 gap-2 text-left border-y border-[#A8A9AD]/70 py-3 my-4 text-[10px]">
               <div>
-                <p class="text-[7px] uppercase tracking-[0.2em] text-[#24476C] font-semibold">Passenger</p>
-                <p id="ticketPassengerName" class="font-semibold text-[#0A122A] truncate">Valued Guest</p>
+                <p class="text-[7px] uppercase tracking-[0.2em] text-[#24476C] font-semibold">Penumpang</p>
+                <p id="ticketPassengerName" class="font-semibold text-[#0A122A] truncate">Tamu Undangan</p>
               </div>
               <div>
-                <p class="text-[7px] uppercase tracking-[0.2em] text-[#24476C] font-semibold">Flight Date</p>
+                <p class="text-[7px] uppercase tracking-[0.2em] text-[#24476C] font-semibold">Tanggal</p>
                 <p id="ticketDate" class="font-semibold text-[#0A122A]">18.07.2026</p>
               </div>
               <div>
-                <p class="text-[7px] uppercase tracking-[0.2em] text-[#24476C] font-semibold">Destination</p>
+                <p class="text-[7px] uppercase tracking-[0.2em] text-[#24476C] font-semibold">Tujuan</p>
                 <p id="ticketCity" class="font-semibold text-[#0A122A]">Jakarta, ID</p>
               </div>
               <div>
-                <p class="text-[7px] uppercase tracking-[0.2em] text-[#24476C] font-semibold">Class</p>
+                <p class="text-[7px] uppercase tracking-[0.2em] text-[#24476C] font-semibold">Kelas</p>
                 <p class="font-semibold text-[#0A122A]">First Class</p>
               </div>
             </div>
@@ -449,7 +449,7 @@
                   <circle cx="40" cy="40" r="34"/>
                 </svg>
                 <span class="absolute text-[6.5px] font-bold tracking-[0.16em] uppercase text-[#0A122A] text-center leading-tight">
-                  Boarding<br/>For Love
+                  Menuju<br/>Bahagia
                 </span>
               </div>
               <div class="barcode-scan flex-1 h-10 bg-[repeating-linear-gradient(90deg,#1B1B1B_0px,#1B1B1B_2px,transparent_2px,transparent_4px,#1B1B1B_4px,#1B1B1B_5px,transparent_5px,transparent_9px)] rounded-sm"></div>
@@ -459,7 +459,7 @@
         <div class="scallop-bottom"></div>
 
         <p class="text-center text-[8px] tracking-[0.26em] uppercase text-[#A8A9AD] mt-4 animate-bounce">
-          Scroll to continue ↓
+          Gulir untuk melanjutkan ↓
         </p>
       </div>
     </section>
@@ -469,14 +469,14 @@
       <div class="w-full max-w-sm">
         <div class="scallop-top"></div>
         <div class="bg-[#E6E8E6] text-[#1B1B1B] px-4 py-5 text-center shadow-2xl">
-          <p class="text-[9px] tracking-[0.28em] uppercase text-[#24476C] font-semibold">Meet The Couple</p>
-          <h2 class="font-serif-luxury text-4xl text-[#0A122A] mt-0.5 leading-tight">Bride &amp; Groom</h2>
+          <p id="hdrCoupleTag" class="text-[9px] tracking-[0.28em] uppercase text-[#24476C] font-semibold">Kenali Mempelai</p>
+          <h2 id="hdrCoupleTitle" class="font-serif-luxury text-4xl text-[#0A122A] mt-0.5 leading-tight">Mempelai Pria &amp; Wanita</h2>
 
           <div class="mt-3.5 rounded-2xl overflow-hidden aspect-[3/4] max-h-[46dvh] w-full bg-[#0A122A] shadow-lg">
             <img
               id="coupleIntroPhoto"
               src="https://placehold.co/800x1066/24476C/E6E8E6?text=David+%26+Efvlint"
-              alt="David Linda Lidapranata and Efvlint"
+              alt="David Linda Lidapranata dan Efvlint"
               class="w-full h-full object-cover"
               onerror="this.src='https://placehold.co/800x1066/0A122A/E6E8E6?text=David+%26+Efvlint';"
             />
@@ -485,7 +485,7 @@
           <div class="grid grid-cols-1 gap-2.5 mt-3.5 text-left">
             <div class="rounded-xl bg-[#0A122A]/5 border border-[#A8A9AD]/50 px-3.5 py-2.5 flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p class="text-[7px] uppercase tracking-[0.22em] text-[#24476C] font-semibold">The Groom</p>
+                <p class="text-[7px] uppercase tracking-[0.22em] text-[#24476C] font-semibold">Mempelai Pria</p>
                 <h3 id="groomFullName" class="font-serif-luxury text-xl font-semibold text-[#0A122A] leading-tight truncate">
                   David Linda Lidapranata
                 </h3>
@@ -508,7 +508,7 @@
 
             <div class="rounded-xl bg-[#0A122A]/5 border border-[#A8A9AD]/50 px-3.5 py-2.5 flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p class="text-[7px] uppercase tracking-[0.22em] text-[#24476C] font-semibold">The Bride</p>
+                <p class="text-[7px] uppercase tracking-[0.22em] text-[#24476C] font-semibold">Mempelai Wanita</p>
                 <h3 id="brideFullName" class="font-serif-luxury text-xl font-semibold text-[#0A122A] leading-tight truncate">
                   Efvlint
                 </h3>
@@ -537,10 +537,10 @@
     <!-- SLIDE 3: OUR JOURNEY (text-focused detail popover, no images) -->
     <section class="deck-slide" data-slide="2">
       <div class="w-full max-w-sm text-center">
-        <p class="text-[9px] tracking-[0.28em] uppercase text-[#A8A9AD] font-semibold">Our Journey</p>
-        <h2 class="font-serif-luxury text-4xl text-[#E6E8E6] mt-1">Dear Friends &amp; Family</h2>
-        <p class="text-[11px] text-[#E6E8E6]/80 mt-2 leading-relaxed">
-          We are thrilled to invite you to join us as we embark on the greatest adventure of our lives. Tap any chapter to read our story.
+        <p id="hdrStoryTag" class="text-[9px] tracking-[0.28em] uppercase text-[#A8A9AD] font-semibold">Perjalanan Kami</p>
+        <h2 id="hdrStoryTitle" class="font-serif-luxury text-4xl text-[#E6E8E6] mt-1">Sahabat &amp; Keluarga Terkasih</h2>
+        <p id="hdrStoryDesc" class="text-[11px] text-[#E6E8E6]/80 mt-2 leading-relaxed">
+          Dengan penuh rasa syukur, kami mengundang Anda untuk menjadi bagian dari petualangan terindah dalam hidup kami. Ketuk setiap bab untuk membaca kisah kami.
         </p>
         <div id="storyGrid" class="grid grid-cols-1 gap-2.5 mt-5 text-left"></div>
       </div>
@@ -551,25 +551,25 @@
       <div class="w-full max-w-sm">
         <div class="scallop-top"></div>
         <div class="bg-[#E6E8E6] text-[#1B1B1B] px-5 py-6 text-center shadow-2xl">
-          <p class="text-[9px] tracking-[0.26em] uppercase text-[#24476C] font-semibold">Save The Date</p>
-          <p id="venueDateLabel" class="font-serif-luxury text-2xl font-semibold text-[#0A122A] mt-0.5">Saturday, 18 July 2026</p>
+          <p id="hdrDateTag" class="text-[9px] tracking-[0.26em] uppercase text-[#24476C] font-semibold">Simpan Tanggal</p>
+          <p id="venueDateLabel" class="font-serif-luxury text-2xl font-semibold text-[#0A122A] mt-0.5">Sabtu, 18 Juli 2026</p>
 
           <div class="grid grid-cols-4 gap-2 my-4">
             <div class="rounded-lg bg-[#0A122A] text-[#E6E8E6] py-2">
               <div id="cdDays" class="font-serif-luxury text-xl font-semibold">00</div>
-              <div class="text-[7px] uppercase tracking-[0.18em] text-[#A8A9AD]">Days</div>
+              <div class="text-[7px] uppercase tracking-[0.18em] text-[#A8A9AD]">Hari</div>
             </div>
             <div class="rounded-lg bg-[#0A122A] text-[#E6E8E6] py-2">
               <div id="cdHours" class="font-serif-luxury text-xl font-semibold">00</div>
-              <div class="text-[7px] uppercase tracking-[0.18em] text-[#A8A9AD]">Hrs</div>
+              <div class="text-[7px] uppercase tracking-[0.18em] text-[#A8A9AD]">Jam</div>
             </div>
             <div class="rounded-lg bg-[#0A122A] text-[#E6E8E6] py-2">
               <div id="cdMins" class="font-serif-luxury text-xl font-semibold">00</div>
-              <div class="text-[7px] uppercase tracking-[0.18em] text-[#A8A9AD]">Min</div>
+              <div class="text-[7px] uppercase tracking-[0.18em] text-[#A8A9AD]">Menit</div>
             </div>
             <div class="rounded-lg bg-[#0A122A] text-[#E6E8E6] py-2">
               <div id="cdSecs" class="font-serif-luxury text-xl font-semibold">00</div>
-              <div class="text-[7px] uppercase tracking-[0.18em] text-[#A8A9AD]">Sec</div>
+              <div class="text-[7px] uppercase tracking-[0.18em] text-[#A8A9AD]">Detik</div>
             </div>
           </div>
 
@@ -578,7 +578,7 @@
               <svg class="w-4 h-4 heart-pulse" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
               </svg>
-              <span class="text-[9px] tracking-[0.22em] uppercase font-semibold">Destination</span>
+              <span id="hdrVenueTag" class="text-[9px] tracking-[0.22em] uppercase font-semibold">Lokasi Acara</span>
             </div>
             <h3 id="venueNameEl" class="font-serif-luxury text-2xl font-semibold text-[#0A122A] mt-1">Glasshouse — Cerita Rasa</h3>
             <p id="venueAddressEl" class="text-[10.5px] text-[#1B1B1B]/80 mt-0.5 leading-snug">
@@ -586,10 +586,10 @@
             </p>
             <div class="grid grid-cols-2 gap-2 mt-4">
               <a id="mapLinkBtn" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-full bg-[#0A122A] text-[#E6E8E6] text-[9px] font-semibold tracking-[0.18em] uppercase hover:bg-[#24476C] transition-colors">
-                Open Map
+                Buka Peta
               </a>
               <a id="calLinkBtn" href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-full border border-[#24476C] text-[#24476C] text-[9px] font-semibold tracking-[0.18em] uppercase hover:bg-[#24476C] hover:text-[#E6E8E6] transition-colors">
-                Add Calendar
+                Simpan Kalender
               </a>
             </div>
           </div>
@@ -602,8 +602,8 @@
     <section class="deck-slide" data-slide="4">
       <div class="w-full max-w-sm">
         <div class="text-center mb-5">
-          <p class="text-[9px] tracking-[0.28em] uppercase text-[#A8A9AD] font-semibold">Flight Schedule</p>
-          <h2 class="font-serif-luxury text-4xl text-[#E6E8E6] mt-1">Timeline</h2>
+          <p id="hdrTimelineTag" class="text-[9px] tracking-[0.28em] uppercase text-[#A8A9AD] font-semibold">Jadwal Acara</p>
+          <h2 id="hdrTimelineTitle" class="font-serif-luxury text-4xl text-[#E6E8E6] mt-1">Rangkaian Acara</h2>
         </div>
 
         <div class="relative pl-10">
@@ -621,10 +621,10 @@
       <div class="w-full max-w-sm">
         <div class="scallop-top"></div>
         <div class="bg-[#E6E8E6] text-[#1B1B1B] px-6 py-7 text-center shadow-2xl">
-          <p class="text-[9px] tracking-[0.28em] uppercase text-[#24476C] font-semibold">Attire Note</p>
-          <h2 class="font-serif-luxury text-4xl text-[#0A122A] mt-1">Dress Code</h2>
-          <p class="text-[11px] text-[#1B1B1B]/80 mt-3 leading-relaxed">
-            Your presence means everything to us. Please wear whatever makes you feel comfortable and joyful. The palette below is simply optional inspiration.
+          <p id="hdrDressTag" class="text-[9px] tracking-[0.28em] uppercase text-[#24476C] font-semibold">Catatan Busana</p>
+          <h2 id="hdrDressTitle" class="font-serif-luxury text-4xl text-[#0A122A] mt-1">Dress Code</h2>
+          <p id="hdrDressDesc" class="text-[11px] text-[#1B1B1B]/80 mt-3 leading-relaxed">
+            Kehadiran Anda sangat berarti bagi kami. Silakan kenakan pakaian apa pun yang membuat Anda merasa nyaman dan bahagia. Palet warna di bawah ini hanyalah inspirasi opsional.
           </p>
 
           <div class="flex items-center justify-center gap-3 mt-6">
@@ -658,9 +658,9 @@
     <section class="deck-slide px-0" data-slide="6">
       <div class="w-full">
         <div class="text-center px-4 mb-3">
-          <p class="text-[9px] tracking-[0.28em] uppercase text-[#A8A9AD] font-semibold">Moments</p>
-          <h2 class="font-serif-luxury text-4xl text-[#E6E8E6] mt-0.5">Our Gallery</h2>
-          <p class="text-[9px] tracking-[0.18em] uppercase text-[#A8A9AD]/80 mt-1">Auto-rolling · Swipe anytime · Tap to enlarge</p>
+          <p id="hdrGalleryTag" class="text-[9px] tracking-[0.28em] uppercase text-[#A8A9AD] font-semibold">Momen</p>
+          <h2 id="hdrGalleryTitle" class="font-serif-luxury text-4xl text-[#E6E8E6] mt-0.5">Galeri Kami</h2>
+          <p id="hdrGalleryHint" class="text-[9px] tracking-[0.18em] uppercase text-[#A8A9AD]/80 mt-1">Bergeser otomatis · Geser kapan saja · Ketuk untuk memperbesar</p>
         </div>
         <div id="galleryTrack" class="gallery-track"></div>
         <div id="galleryDots" class="flex items-center justify-center gap-1.5 mt-2"></div>
@@ -673,15 +673,15 @@
         <div class="rounded-2xl bg-[#24476C]/35 border border-[#E6E8E6]/20 overflow-hidden backdrop-blur-sm">
           <button id="toggleGiftBtn" type="button" class="w-full px-4 py-3 flex items-center justify-between text-left">
             <div>
-              <p class="text-[8px] tracking-[0.24em] uppercase text-[#A8A9AD]">Token of Love</p>
-              <p class="font-serif-luxury text-xl text-[#E6E8E6] leading-tight">Wedding Gift Envelope</p>
+              <p id="hdrGiftTag" class="text-[8px] tracking-[0.24em] uppercase text-[#A8A9AD]">Tanda Kasih</p>
+              <p id="hdrGiftTitle" class="font-serif-luxury text-xl text-[#E6E8E6] leading-tight">Amplop Hadiah Pernikahan</p>
             </div>
             <span id="giftArrow" class="text-[#E6E8E6] text-xs transition-transform">▼</span>
           </button>
           <div id="giftPanel" class="hidden px-4 pb-4 space-y-2 border-t border-[#E6E8E6]/15 pt-3 text-[10px]">
             <div id="giftAccountsList" class="space-y-2"></div>
             <button id="toggleQrisBtn" type="button" class="w-full py-2 rounded-lg border border-[#E6E8E6]/30 text-[#E6E8E6] text-[9px] tracking-[0.18em] uppercase hover:bg-[#E6E8E6]/10">
-              Show / Hide QRIS
+              Tampilkan / Sembunyikan QRIS
             </button>
             <div id="qrisBox" class="hidden text-center pt-2">
               <img id="qrisImage" src="https://placehold.co/180x180/E6E8E6/0A122A?text=QRIS+CODE" alt="QRIS" class="w-36 h-36 mx-auto rounded-lg bg-[#E6E8E6] p-1" />
@@ -691,35 +691,35 @@
 
         <div class="rounded-2xl bg-[#24476C]/55 border border-[#E6E8E6]/25 px-4 py-4 backdrop-blur-sm">
           <div class="text-center mb-3">
-            <h2 class="font-serif-luxury text-3xl text-[#E6E8E6] leading-none">RSVP &amp; Wishes</h2>
-            <p class="text-[9px] text-[#E6E8E6]/80 mt-1">We have reserved up to 2 seats per invitation.</p>
+            <h2 id="hdrRsvpTitle" class="font-serif-luxury text-3xl text-[#E6E8E6] leading-none">RSVP &amp; Ucapan</h2>
+            <p id="hdrRsvpSubtitle" class="text-[9px] text-[#E6E8E6]/80 mt-1">Kami menyediakan maksimal 2 kursi per undangan.</p>
           </div>
 
           <form id="rsvpForm" class="space-y-2.5">
-            <input id="guestName" type="text" required placeholder="Your Full Name" class="w-full px-3 py-2 rounded-lg bg-[#E6E8E6] text-[#1B1B1B] placeholder-[#A8A9AD] text-[11px] outline-none" />
+            <input id="guestName" type="text" required placeholder="Nama Lengkap Anda" class="w-full px-3 py-2 rounded-lg bg-[#E6E8E6] text-[#1B1B1B] placeholder-[#A8A9AD] text-[11px] outline-none" />
 
             <div class="grid grid-cols-2 gap-2">
               <button type="button" data-attend="yes" class="attend-btn py-2 rounded-lg text-[9px] font-semibold tracking-[0.16em] uppercase bg-[#0A122A] text-[#E6E8E6]">
-                Joyfully Attend
+                Akan Hadir
               </button>
               <button type="button" data-attend="no" class="attend-btn py-2 rounded-lg text-[9px] font-semibold tracking-[0.16em] uppercase bg-[#E6E8E6]/20 text-[#E6E8E6]">
-                Regretfully Decline
+                Berhalangan
               </button>
             </div>
 
             <div id="guestCountWrap" class="grid grid-cols-2 gap-2">
               <button type="button" data-count="1" class="count-btn py-1.5 rounded-lg text-[9px] font-semibold uppercase tracking-[0.15em] bg-[#E6E8E6] text-[#0A122A]">
-                1 Guest
+                1 Tamu
               </button>
               <button type="button" data-count="2" class="count-btn py-1.5 rounded-lg text-[9px] font-semibold uppercase tracking-[0.15em] bg-[#E6E8E6]/20 text-[#E6E8E6]">
-                2 Guests (Max)
+                2 Tamu (Maks)
               </button>
             </div>
 
-            <textarea id="guestWish" rows="2" placeholder="Write your wishes for us..." class="w-full px-3 py-2 rounded-lg bg-[#E6E8E6] text-[#1B1B1B] placeholder-[#A8A9AD] text-[11px] outline-none resize-none"></textarea>
+            <textarea id="guestWish" rows="2" placeholder="Tulis doa dan ucapan untuk kami..." class="w-full px-3 py-2 rounded-lg bg-[#E6E8E6] text-[#1B1B1B] placeholder-[#A8A9AD] text-[11px] outline-none resize-none"></textarea>
 
             <button type="submit" class="w-full py-2.5 rounded-full bg-[#0A122A] text-[#E6E8E6] text-[10px] font-semibold tracking-[0.22em] uppercase hover:bg-[#1B1B1B] transition-colors">
-              Confirm &amp; Send
+              Konfirmasi &amp; Kirim
             </button>
           </form>
 
@@ -730,14 +730,14 @@
 
     <!-- SLIDE 9: THANK YOU FINALE -->
     <section class="deck-slide overflow-hidden" data-slide="8">
-      <img id="thankYouBgImg" src="https://placehold.co/900x1400/24476C/E6E8E6?text=DAVID+%26+EFVLINT" alt="David and Efvlint" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+      <img id="thankYouBgImg" src="https://placehold.co/900x1400/24476C/E6E8E6?text=DAVID+%26+EFVLINT" alt="David dan Efvlint" class="absolute inset-0 w-full h-full object-cover opacity-35" />
       <div class="absolute inset-0 bg-gradient-to-t from-[#0A122A] via-[#0A122A]/55 to-[#0A122A]"></div>
 
       <div class="relative z-10 text-center max-w-sm px-4">
-        <p class="text-[9px] tracking-[0.32em] uppercase text-[#A8A9AD] font-semibold">Arrived · Safely Landed in Forever</p>
-        <h2 class="font-serif-luxury text-5xl text-[#E6E8E6] mt-2">Thank You</h2>
-        <p class="text-[11.5px] text-[#E6E8E6]/85 mt-3 leading-relaxed">
-          We cannot wait to celebrate this unforgettable milestone together with you.
+        <p id="hdrFinaleTag" class="text-[9px] tracking-[0.32em] uppercase text-[#A8A9AD] font-semibold">Tiba di Tujuan · Selamanya Bersama</p>
+        <h2 id="hdrFinaleTitle" class="font-serif-luxury text-5xl text-[#E6E8E6] mt-2">Terima Kasih</h2>
+        <p id="hdrFinaleDesc" class="text-[11.5px] text-[#E6E8E6]/85 mt-3 leading-relaxed">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.
         </p>
         <div class="w-12 h-[1px] bg-[#A8A9AD] mx-auto my-5"></div>
         <p id="finaleCouple" class="font-serif-luxury text-3xl text-[#E6E8E6]">DAVID &amp; EFVLINT</p>
@@ -752,9 +752,9 @@
       <div class="flex items-center justify-between gap-2 border-b border-[#A8A9AD]/45 pb-2.5">
         <div>
           <p id="popoverYear" class="text-[8.5px] font-semibold tracking-[0.24em] uppercase text-[#24476C]">2021</p>
-          <h3 id="popoverTitle" class="font-serif-luxury text-3xl font-semibold text-[#0A122A] leading-tight">First Encounter</h3>
+          <h3 id="popoverTitle" class="font-serif-luxury text-3xl font-semibold text-[#0A122A] leading-tight">Pertemuan Pertama</h3>
         </div>
-        <button id="closePopoverBtn" type="button" aria-label="Close detail" class="w-7 h-7 rounded-full bg-[#0A122A]/10 text-[#0A122A] text-sm font-semibold flex items-center justify-center hover:bg-[#0A122A]/20">
+        <button id="closePopoverBtn" type="button" aria-label="Tutup detail" class="w-7 h-7 rounded-full bg-[#0A122A]/10 text-[#0A122A] text-sm font-semibold flex items-center justify-center hover:bg-[#0A122A]/20">
           ×
         </button>
       </div>
@@ -762,13 +762,13 @@
       <p id="popoverSummary" class="text-[12px] font-semibold text-[#24476C] mt-3.5 leading-snug"></p>
       <p id="popoverDetail" class="text-[12px] text-[#1B1B1B]/90 mt-2.5 leading-relaxed whitespace-pre-line"></p>
       <p class="text-[8.5px] tracking-[0.16em] uppercase text-[#24476C]/75 mt-5 pt-2 border-t border-[#A8A9AD]/30 text-center">
-        Tap outside to close
+        Ketuk di luar untuk menutup
       </p>
     </div>
   </div>
 
   <!-- Floating Music Button -->
-  <button id="musicBtn" type="button" aria-label="Toggle music" class="fixed bottom-4 left-4 z-40 w-11 h-11 rounded-full bg-[#E6E8E6] text-[#0A122A] shadow-xl flex items-center justify-center border-2 border-[#24476C]">
+  <button id="musicBtn" type="button" aria-label="Putar atau jeda musik" class="fixed bottom-4 left-4 z-40 w-11 h-11 rounded-full bg-[#E6E8E6] text-[#0A122A] shadow-xl flex items-center justify-center border-2 border-[#24476C]">
     <svg id="musicVinylIcon" class="w-5 h-5 vinyl-spin vinyl-paused" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 13a3 3 0 1 1 3-3 3 3 0 0 1-3 3z"/>
     </svg>
@@ -776,8 +776,8 @@
 
   <!-- Gallery Lightbox Modal -->
   <div id="lightboxModal" class="hidden fixed inset-0 z-[70] bg-[#0A122A]/95 items-center justify-center p-4">
-    <button id="closeLightboxBtn" type="button" aria-label="Close photo" class="absolute top-5 right-5 text-[#E6E8E6] text-2xl font-light">×</button>
-    <img id="lightboxImg" src="" alt="Enlarged photo" class="max-h-[82vh] max-w-full rounded-xl object-contain shadow-2xl" />
+    <button id="closeLightboxBtn" type="button" aria-label="Tutup foto" class="absolute top-5 right-5 text-[#E6E8E6] text-2xl font-light">×</button>
+    <img id="lightboxImg" src="" alt="Foto diperbesar" class="max-h-[82vh] max-w-full rounded-xl object-contain shadow-2xl" />
   </div>
 
   <script>
@@ -787,6 +787,36 @@
      * "Verify & Open Invitation" enters immediately.
      */
     const INVITATION_CONFIG = {
+      /* === EDIT SEMUA JUDUL & HEADER DI SINI === */
+      headers: {
+        topStart: "BERANDA",
+        topEnd: "GLASSHOUSE",
+        coverTag: "Undangan Boarding Pass",
+        ticketTag: "Tiket Pernikahan",
+        coupleTag: "Kenali Mempelai",
+        coupleTitle: "Mempelai Pria & Wanita",
+        storyTag: "Perjalanan Kami",
+        storyTitle: "Sahabat & Keluarga Terkasih",
+        storyDesc: "Dengan penuh rasa syukur, kami mengundang Anda untuk menjadi bagian dari petualangan terindah dalam hidup kami. Ketuk setiap bab untuk membaca kisah kami.",
+        dateTag: "Simpan Tanggal",
+        venueTag: "Lokasi Acara",
+        timelineTag: "Jadwal Acara",
+        timelineTitle: "Rangkaian Acara",
+        dressTag: "Catatan Busana",
+        dressTitle: "Dress Code",
+        dressDesc: "Kehadiran Anda sangat berarti bagi kami. Silakan kenakan pakaian apa pun yang membuat Anda merasa nyaman dan bahagia. Palet warna di bawah ini hanyalah inspirasi opsional.",
+        galleryTag: "Momen",
+        galleryTitle: "Galeri Kami",
+        galleryHint: "Bergeser otomatis · Geser kapan saja · Ketuk untuk memperbesar",
+        giftTag: "Tanda Kasih",
+        giftTitle: "Amplop Hadiah Pernikahan",
+        rsvpTitle: "RSVP & Ucapan",
+        rsvpSubtitle: "Kami menyediakan maksimal 2 kursi per undangan.",
+        finaleTag: "Tiba di Tujuan · Selamanya Bersama",
+        finaleTitle: "Terima Kasih",
+        finaleDesc: "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu."
+      },
+      /* === DATA MEMPELAI, ACARA & FOTO === */
       brideName: "EFVLINT",
       groomName: "DAVID",
       groomFullName: "David Linda Lidapranata",
@@ -795,10 +825,10 @@
       brideInstagram: "https://instagram.com",
       coverPhoto: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
       couplePhoto: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
-      defaultGuest: "Valued Guest",
+      defaultGuest: "Tamu Undangan",
       googleScriptUrl: "",
       flightDateShort: "18.07.2026",
-      venueDateLabel: "Saturday, 18 July 2026",
+      venueDateLabel: "Sabtu, 18 Juli 2026",
       countdownTarget: "2026-07-18T09:30:00+07:00",
       destinationCity: "Jakarta, ID",
       venueName: "Glasshouse — Cerita Rasa",
@@ -811,34 +841,34 @@
       story: [
         {
           year: "2021",
-          title: "First Encounter",
-          desc: "A chance meeting over coffee that sparked endless conversation.",
-          detail: "Two cups turned into three hours of stories, laughter, and the quiet realization that we never wanted the afternoon to end.\n\nWhat started as a simple conversation quickly became the highlight of every week, planting the first seed of a friendship that felt effortlessly like home."
+          title: "Pertemuan Pertama",
+          desc: "Pertemuan sederhana di kedai kopi yang membuka obrolan tanpa henti.",
+          detail: "Dua cangkir kopi berubah menjadi tiga jam penuh cerita, tawa, dan perasaan tenang seolah kami tak ingin sore itu berakhir.\n\nApa yang berawal dari percakapan ringan perlahan menjadi momen paling dinanti setiap minggu, menumbuhkan persahabatan yang terasa begitu hangat."
         },
         {
           year: "2022",
-          title: "First Journey",
-          desc: "Our very first flight together exploring new horizons.",
-          detail: "Window seats, handwritten playlists, and getting happily lost in new streets taught us how effortless traveling together could be.\n\nBetween missed turns, late-night snacks, and quiet moments watching the sky change colors, we discovered that the best destination was always right beside each other."
+          title: "Perjalanan Pertama",
+          desc: "Penerbangan pertama kami bersama menjelajahi cakrawala baru.",
+          detail: "Kursi dekat jendela, daftar putar lagu pilihan, dan tersesat dengan bahagia di jalanan baru mengajarkan kami betapa indahnya melangkah bersama.\n\nDi antara canda, camilan larut malam, dan momen menatap perubahan warna langit, kami menyadari tujuan terbaik adalah berada di samping satu sama lain."
         },
         {
           year: "2025",
-          title: "The Proposal",
-          desc: "Under the midnight sky, a quiet promise for a lifetime.",
-          detail: "Away from the noise, with city lights glowing below, we said yes to choosing each other in every season ahead.\n\nIt wasn't just a question about the future—it was a promise to keep building, laughing, and navigating every adventure hand in hand."
+          title: "Lamaran",
+          desc: "Di bawah langit malam, sebuah janji tulus untuk seumur hidup.",
+          detail: "Jauh dari hiruk pikuk, ditemani gemerlap lampu kota, kami mengucap 'ya' untuk saling memilih di setiap musim kehidupan.\n\nItu bukan sekadar pertanyaan tentang masa depan, melainkan janji untuk terus tumbuh, tertawa, dan melewati setiap perjalanan sambil bergandengan tangan."
         },
         {
           year: "2026",
-          title: "Forever Begins",
-          desc: "Ready to board our next chapter surrounded by loved ones.",
-          detail: "Now our favorite passengers are gathering at Glasshouse to witness our vows and celebrate the start of forever.\n\nThank you for being part of our story—we can't wait to take off into this new chapter with your love and blessings."
+          title: "Awal Selamanya",
+          desc: "Siap memulai bab baru dikelilingi orang-orang tercinta.",
+          detail: "Kini, orang-orang tersayang kami berkumpul di Glasshouse untuk menjadi saksi janji suci dan merayakan awal perjalanan selamanya.\n\nTerima kasih telah menjadi bagian dari kisah kami—kami tak sabar menyambut babak baru ini dengan doa dan restu Anda."
         }
       ],
       timeline: [
-        { time: "09:30", title: "Guest Gathering", desc: "Arrival & boarding check-in" },
-        { time: "10:00", title: "Akad Nikah", desc: "Sacred ceremony & vows" },
-        { time: "12:00", title: "Reception", desc: "Luncheon & warm celebration" },
-        { time: "15:00", title: "End of Evening", desc: "Thank you for flying with us" }
+        { time: "09:30", title: "Kedatangan Tamu", desc: "Registrasi & penyambutan tamu" },
+        { time: "10:00", title: "Pemberkatan / Akad", desc: "Ibadah & pengucapan janji suci" },
+        { time: "12:00", title: "Resepsi", desc: "Ramah tamah & santap siang bersama" },
+        { time: "15:00", title: "Akhir Acara", desc: "Terima kasih telah hadir bersama kami" }
       ],
       gallery: [
         "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
@@ -858,6 +888,37 @@
     (() => {
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
       const setAttr = (id, attr, val) => { const el = document.getElementById(id); if (el && val) el.setAttribute(attr, val); };
+
+      // Apply all editable headers from INVITATION_CONFIG.headers
+      if (INVITATION_CONFIG.headers) {
+        const h = INVITATION_CONFIG.headers;
+        setTxt("hdrTopStart", h.topStart);
+        setTxt("hdrTopEnd", h.topEnd);
+        setTxt("hdrCoverTag", h.coverTag);
+        setTxt("hdrTicketTag", h.ticketTag);
+        setTxt("hdrCoupleTag", h.coupleTag);
+        setTxt("hdrCoupleTitle", h.coupleTitle);
+        setTxt("hdrStoryTag", h.storyTag);
+        setTxt("hdrStoryTitle", h.storyTitle);
+        setTxt("hdrStoryDesc", h.storyDesc);
+        setTxt("hdrDateTag", h.dateTag);
+        setTxt("hdrVenueTag", h.venueTag);
+        setTxt("hdrTimelineTag", h.timelineTag);
+        setTxt("hdrTimelineTitle", h.timelineTitle);
+        setTxt("hdrDressTag", h.dressTag);
+        setTxt("hdrDressTitle", h.dressTitle);
+        setTxt("hdrDressDesc", h.dressDesc);
+        setTxt("hdrGalleryTag", h.galleryTag);
+        setTxt("hdrGalleryTitle", h.galleryTitle);
+        setTxt("hdrGalleryHint", h.galleryHint);
+        setTxt("hdrGiftTag", h.giftTag);
+        setTxt("hdrGiftTitle", h.giftTitle);
+        setTxt("hdrRsvpTitle", h.rsvpTitle);
+        setTxt("hdrRsvpSubtitle", h.rsvpSubtitle);
+        setTxt("hdrFinaleTag", h.finaleTag);
+        setTxt("hdrFinaleTitle", h.finaleTitle);
+        setTxt("hdrFinaleDesc", h.finaleDesc);
+      }
 
       setTxt("coverBride", INVITATION_CONFIG.groomName);
       setTxt("coverGroom", INVITATION_CONFIG.brideName);
@@ -892,7 +953,7 @@
 
       function copyText(val) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(val).then(() => showToast("Copied!")).catch(() => showToast(val));
+          navigator.clipboard.writeText(val).then(() => showToast("Disalin!")).catch(() => showToast(val));
         } else {
           showToast(val);
         }
@@ -1035,7 +1096,7 @@
 
         galleryTrack.innerHTML = loopedPhotos.map((item) => `
           <div class="gallery-item" data-real-idx="${item.realIdx}" data-clone="${item.clone}">
-            <img src="${item.src}" alt="Gallery photo ${item.realIdx + 1}" />
+            <img src="${item.src}" alt="Foto galeri ${item.realIdx + 1}" />
           </div>
         `).join("");
 
@@ -1149,7 +1210,7 @@
               <p class="text-[12px] font-semibold tracking-wider text-[#E6E8E6]">${acc.number}</p>
             </div>
             <button type="button" data-copy="${acc.number}" class="copy-acc-btn px-2.5 py-1 rounded-md bg-[#E6E8E6] text-[#0A122A] text-[8px] font-semibold uppercase tracking-[0.14em]">
-              Copy
+              Salin
             </button>
           </div>
         `).join("");
@@ -1253,7 +1314,7 @@
         guestbookList.innerHTML = wishes.map((item) => {
           const isYes = item.attend === "yes" || String(item.attendance || "").toLowerCase() === "attending";
           const count = Number(item.guestCount || item.count || 0);
-          const badge = isYes ? (count > 0 ? `${count} Guest${count > 1 ? "s" : ""}` : "Attending") : "Declined";
+          const badge = isYes ? (count > 0 ? `${count} Tamu` : "Hadir") : "Berhalangan";
           return `
             <div class="rounded-lg bg-[#0A122A]/45 border border-[#E6E8E6]/20 px-2.5 py-1.5 text-[10px]">
               <div class="flex items-center justify-between gap-2">
@@ -1295,10 +1356,10 @@
         if (!name) return;
 
         const submitBtn = e.target.querySelector('button[type="submit"]');
-        const originalBtnText = submitBtn ? submitBtn.textContent : "Confirm & Send";
+        const originalBtnText = submitBtn ? submitBtn.textContent : "Konfirmasi & Kirim";
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.textContent = "Sending...";
+          submitBtn.textContent = "Mengirim...";
         }
 
         const finalCount = attendance === "yes" ? guestCount : 0;
@@ -1323,7 +1384,7 @@
               body: JSON.stringify(payload)
             });
           } catch (err) {
-            showToast("Saved locally (network error)");
+            showToast("Tersimpan lokal (gangguan jaringan)");
           }
         }
 
@@ -1342,147 +1403,73 @@
           submitBtn.disabled = false;
           submitBtn.textContent = originalBtnText;
         }
-        showToast("RSVP Confirmed!");
+        showToast("RSVP Terkonfirmasi!");
       });
 
-      /* 7. BACKGROUND MUSIC (MP3 + Akuma no Ko Piano Riff Web Audio Synth) */
+      /* 7. BACKGROUND MUSIC (MP3 + Lightweight Romantic Ambient Synth Fallback) */
       const bgMusic = document.getElementById("bgMusic");
       const musicBtn = document.getElementById("musicBtn");
       const musicVinylIcon = document.getElementById("musicVinylIcon");
       let isPlaying = false;
       let audioCtx = null;
       let riffTimer = null;
-      let riffStep = 0;
-      // Solo piano loop matched to your new audio clip (G# minor / B major)
-      // Tempo: ~120 BPM (eighth-note ≈ 250ms), expanded to 16 bars (~15s loop)
-      const AKUMA_CHORUS = [
-        // Bar 1: G#m (G#2 - D#3 - B4)
-        { notes: [103.83, 155.56, 493.88], dur: 0.44 }, // G#2, D#3, B4
-        { notes: [466.16], dur: 0.44 },                 // A#4
-        { notes: [415.30], dur: 0.44 },                 // G#4
-        { notes: [369.99], dur: 0.44 },                 // F#4
-        // Bar 2: E (E2 - B2 - G#4)
-        { notes: [82.41, 123.47, 415.30], dur: 0.44 },  // E2, B2, G#4
-        { notes: [311.13], dur: 0.44 },                 // D#4
-        { notes: [369.99], dur: 0.44 },                 // F#4
-        { notes: [415.30], dur: 0.44 },                 // G#4
-        // Bar 3: F# (F#2 - C#3 - A#4)
-        { notes: [92.50, 138.59, 466.16], dur: 0.44 },  // F#2, C#3, A#4
-        { notes: [369.99], dur: 0.44 },                 // F#4
-        { notes: [493.88], dur: 0.44 },                 // B4
-        { notes: [554.37], dur: 0.44 },                 // C#5
-        // Bar 4: B (B2 - F#3 - D#5)
-        { notes: [123.47, 185.00, 622.25], dur: 0.44 }, // B2, F#3, D#5
-        { notes: [554.37], dur: 0.44 },                 // C#5
-        { notes: [493.88], dur: 0.44 },                 // B4
-        { notes: [466.16], dur: 0.44 },                 // A#4
-        // Bar 5: G#m repeat with softer upper voicing
-        { notes: [103.83, 155.56, 493.88], dur: 0.44 }, // G#2, D#3, B4
-        { notes: [554.37], dur: 0.44 },                 // C#5
-        { notes: [493.88], dur: 0.44 },                 // B4
-        { notes: [415.30], dur: 0.44 },                 // G#4
-        // Bar 6: E
-        { notes: [82.41, 123.47, 466.16], dur: 0.44 },  // E2, B2, A#4
-        { notes: [415.30], dur: 0.44 },                 // G#4
-        { notes: [369.99], dur: 0.44 },                 // F#4
-        { notes: [311.13], dur: 0.44 },                 // D#4
-        // Bar 7: F#
-        { notes: [92.50, 138.59, 369.99], dur: 0.44 },  // F#2, C#3, F#4
-        { notes: [415.30], dur: 0.44 },                 // G#4
-        { notes: [466.16], dur: 0.44 },                 // A#4
-        { notes: [493.88], dur: 0.44 },                 // B4
-        // Bar 8: B transition
-        { notes: [123.47, 185.00, 246.94, 493.88], dur: 0.65 },
-        { notes: [554.37], dur: 0.44 },                 // C#5
-        { notes: [622.25], dur: 0.44 },                 // D#5
-        // --- Extended Part B (Bars 9–16: higher soaring chorus) ---
-        // Bar 9: G#m high
-        { notes: [103.83, 207.65, 622.25], dur: 0.48 }, // G#2, G#3, D#5
-        { notes: [554.37], dur: 0.44 },                 // C#5
-        { notes: [493.88], dur: 0.44 },                 // B4
-        { notes: [554.37], dur: 0.44 },                 // C#5
-        // Bar 10: E high
-        { notes: [82.41, 164.81, 622.25], dur: 0.48 },  // E2, E3, D#5
-        { notes: [739.99], dur: 0.44 },                 // F#5
-        { notes: [622.25], dur: 0.44 },                 // D#5
-        { notes: [493.88], dur: 0.44 },                 // B4
-        // Bar 11: F# high
-        { notes: [92.50, 185.00, 554.37], dur: 0.48 },  // F#2, F#3, C#5
-        { notes: [493.88], dur: 0.44 },                 // B4
-        { notes: [466.16], dur: 0.44 },                 // A#4
-        { notes: [554.37], dur: 0.44 },                 // C#5
-        // Bar 12: B lift
-        { notes: [123.47, 246.94, 739.99], dur: 0.48 }, // B2, B3, F#5
-        { notes: [622.25], dur: 0.44 },                 // D#5
-        { notes: [554.37], dur: 0.44 },                 // C#5
-        { notes: [493.88], dur: 0.44 },                 // B4
-        // Bar 13: C#m color
-        { notes: [138.59, 207.65, 554.37], dur: 0.48 }, // C#3, G#3, C#5
-        { notes: [493.88], dur: 0.44 },                 // B4
-        { notes: [415.30], dur: 0.44 },                 // G#4
-        { notes: [493.88], dur: 0.44 },                 // B4
-        // Bar 14: E gentle descent
-        { notes: [82.41, 123.47, 493.88], dur: 0.48 },  // E2, B2, B4
-        { notes: [466.16], dur: 0.44 },                 // A#4
-        { notes: [415.30], dur: 0.44 },                 // G#4
-        { notes: [369.99], dur: 0.44 },                 // F#4
-        // Bar 15: F# cadential
-        { notes: [92.50, 138.59, 466.16], dur: 0.48 },  // F#2, C#3, A#4
-        { notes: [415.30], dur: 0.44 },                 // G#4
-        { notes: [369.99], dur: 0.44 },                 // F#4
-        { notes: [415.30], dur: 0.44 },                 // G#4
-        // Bar 16: B full resolve (hold)
-        { notes: [123.47, 185.00, 246.94, 493.88], dur: 0.96 },
-        { notes: [493.88], dur: 0.80 }
+      let chordStep = 0;
+
+      // Engaging yet lightweight romantic chord pad + gentle top melody (C - Am - F - G)
+      const ROMANTIC_BARS = [
+        { chord: [261.63, 329.63, 392.00], melody: [523.25, 659.25, 587.33] }, // C major
+        { chord: [220.00, 261.63, 329.63], melody: [523.25, 493.88, 440.00] }, // A minor
+        { chord: [174.61, 220.00, 261.63], melody: [440.00, 523.25, 659.25] }, // F major
+        { chord: [196.00, 246.94, 293.66], melody: [587.33, 493.88, 392.00] }  // G major
       ];
 
-      function playPianoTone(freq, startTime, duration, volume) {
-        if (!audioCtx) return;
-        const osc1 = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
-        const filter = audioCtx.createBiquadFilter();
-        const gain = audioCtx.createGain();
-
-        osc1.type = "triangle";
-        osc1.frequency.setValueAtTime(freq, startTime);
-        osc2.type = "sine";
-        osc2.frequency.setValueAtTime(freq * 2, startTime);
-
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(1600, startTime);
-        filter.frequency.exponentialRampToValueAtTime(380, startTime + duration * 2.2);
-
-        gain.gain.setValueAtTime(0.001, startTime);
-        gain.gain.linearRampToValueAtTime(volume, startTime + 0.025);
-        gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration * 2.8);
-
-        const osc2Gain = audioCtx.createGain();
-        osc2Gain.gain.setValueAtTime(0.22, startTime);
-
-        osc1.connect(filter);
-        osc2.connect(osc2Gain);
-        osc2Gain.connect(filter);
-        filter.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        osc1.start(startTime);
-        osc2.start(startTime);
-        osc1.stop(startTime + duration * 3);
-        osc2.stop(startTime + duration * 3);
-      }
-
-      function tickAkumaRiff() {
+      function playSoftPadAndMelody(bar) {
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === "suspended") audioCtx.resume();
-          const step = AKUMA_CHORUS[riffStep % AKUMA_CHORUS.length];
           const now = audioCtx.currentTime;
-          step.notes.forEach((f, idx) => {
-            const vol = idx === 0 && step.notes.length > 1 ? 0.06 : 0.048;
-            playPianoTone(f, now, step.dur, vol);
+
+          // Warm background chord pad
+          bar.chord.forEach((freq) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.022, now + 0.5);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 3.6);
           });
-          riffStep++;
+
+          // Gentle twinkling melody notes spaced inside the bar
+          bar.melody.forEach((freq, idx) => {
+            const t = now + idx * 0.95;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, t);
+
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.linearRampToValueAtTime(0.03, t + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 1.4);
+          });
         } catch (e) {}
+      }
+
+      function tickRomanticMusic() {
+        const bar = ROMANTIC_BARS[chordStep % ROMANTIC_BARS.length];
+        playSoftPadAndMelody(bar);
+        chordStep++;
       }
 
       function startMusic() {
@@ -1492,8 +1479,8 @@
         const fallbackToSynth = () => {
           if (!isPlaying) return;
           if (!riffTimer) {
-            tickAkumaRiff();
-            riffTimer = setInterval(tickAkumaRiff, 250);
+            tickRomanticMusic();
+            riffTimer = setInterval(tickRomanticMusic, 3000);
           }
         };
 
